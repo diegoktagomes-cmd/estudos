@@ -1,0 +1,3911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha de Estudos</title>
+<style>
+/* ===== Temas (cores definidas no pedido) ===== */
+:root{--bg:#FBF8F3;--card:#fff;--tx:#2C2C2A;--tx2:#5F5E5A;--ok:#C0DD97;--oktx:#27500A;--at:#FAC775;--attx:#633806;--bl:#F1EFE8;--bltx:#888780;--bar:#639922;--bd:#E4E0D6}
+[data-tema=escuro]{--bg:#1E1E24;--card:#2A2A32;--tx:#F1EFE8;--tx2:#B4B2A9;--ok:#0F6E56;--oktx:#E1F5EE;--at:#EF9F27;--attx:#412402;--bl:#34343D;--bltx:#7A7870;--bar:#5DCAA5;--bd:#3C3C46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.45rem .8rem;cursor:pointer}
+button:hover{border-color:var(--bar)}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.sec{color:var(--tx2);font-size:.9rem}
+[hidden]{display:none!important}
+
+/* ===== Topo fixo ===== */
+#topo{position:sticky;top:0;z-index:20;background:var(--bg);padding:.7rem 1.2rem .5rem;border-bottom:1px solid var(--bd)}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+#topo h1{font-size:1.25rem}
+#pos{color:var(--tx2);font-size:.9rem}
+.acoes{display:flex;gap:.4rem}
+.barra{height:8px;background:var(--bl);border-radius:8px;margin-top:.5rem;overflow:hidden}
+#barra{display:block;height:100%;width:0;background:var(--bar);border-radius:8px;transition:width .4s}
+#aviso{margin:.8rem 1.2rem 0;padding:.6rem 1rem;background:var(--at);color:var(--attx);border-radius:12px}
+#aviso button{margin-left:.6rem}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:320px 1fr;gap:1.5rem;padding:1.2rem;max-width:1200px;margin:0 auto}
+#lateral{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1rem}
+.so-cel{display:none;width:100%}
+#mapa{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#mapa button{padding:.55rem 0;border-radius:10px;border:0;font-weight:600;font-size:.9rem;min-height:44px}
+#mapa .ok,.legenda .ok{background:var(--ok);color:var(--oktx)}
+#mapa .at,.legenda .at{background:var(--at);color:var(--attx)}
+#mapa .bl,.legenda .bl{background:var(--bl);color:var(--bltx)}
+#mapa .ver{outline:3px solid var(--tx);outline-offset:1px}
+.legenda{display:flex;gap:.9rem;list-style:none;padding:0;margin:.8rem 0;font-size:.85rem;color:var(--tx2)}
+.legenda i{display:inline-block;width:.8rem;height:.8rem;border-radius:4px;margin-right:.3rem;vertical-align:-1px}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+/* ===== Sessão e cartões ===== */
+#principal h2{font-size:1.8rem}
+.resumo{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.festa{animation:pulso 1.2s ease 2}
+@keyframes pulso{50%{color:var(--bar);transform:scale(1.03)}}
+.rev{background:var(--card);border:1px dashed var(--bar);border-radius:16px;padding:.8rem 1.1rem;margin-bottom:1rem}
+.rev ul{margin:.4rem 0 0;padding-left:1.2rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.2rem;margin-bottom:1rem}
+.card h3{font-size:1.2rem}
+.assunto{margin:.2rem 0 .6rem;color:var(--tx2)}
+details{margin-bottom:.8rem}
+summary{cursor:pointer;color:var(--tx2)}
+details li{margin:.5rem 0;font-size:.95rem}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.chk{display:flex;align-items:center;gap:.6rem;padding:.8rem;border:1px solid var(--bd);border-radius:12px;cursor:pointer;min-height:52px;font-weight:600}
+.chk input{width:24px;height:24px;accent-color:var(--bar)}
+.chk:has(input:checked){background:var(--ok);color:var(--oktx);border-color:transparent}
+.pdf{margin-top:.9rem;border:2px dashed var(--bd);border-radius:12px;padding:.8rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.pdf.sobre{border-color:var(--bar);background:var(--bl)}
+.pdf .nome{flex:1 1 200px;word-break:break-all}
+.pdf .bt{display:flex;gap:.4rem;flex-wrap:wrap}
+
+/* ===== Aviso e visualizador ===== */
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,150%);background:var(--tx);color:var(--bg);padding:.7rem 1.1rem;border-radius:12px;max-width:min(92vw,520px);transition:transform .3s;z-index:60}
+#toast.on{transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;padding:1rem}
+.janela{margin:auto;width:min(960px,100%);height:100%;background:var(--card);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.mbarra{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;border-bottom:1px solid var(--bd)}
+.mbarra button{min-width:44px}
+#mPaginas{flex:1;overflow:auto;background:var(--bl);padding:.8rem;text-align:center}
+#mPaginas canvas{display:block;margin:0 auto .8rem;max-width:none;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+
+/* ===== Celular ===== */
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr;padding:.8rem}
+  #lateral{position:static}
+  .so-cel{display:block}
+  #lateral:not(.aberto) #mapaBox{display:none}
+  #bExp,#bImp{padding:.45rem .6rem}
+  #mapa button{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Caixa de confirmação */
+#conf{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:flex;padding:1rem}
+.janela.caixa{height:auto;padding:1.2rem;width:min(420px,100%)}
+.caixa .bt{display:flex;gap:.5rem;justify-content:flex-end}
+
+/* Sessão especial: botão largo abaixo da grade */
+#mapa .esp{grid-column:1/-1}
+
+/* ===== Visual novo dos cartões ===== */
+#abas{display:flex;gap:.4rem;margin-top:.5rem}
+#abas button{border-radius:999px;padding:.3rem .9rem}
+#abas button[aria-current=page]{background:var(--ok);color:var(--oktx);border-color:transparent;font-weight:600}
+.card{padding:1.3rem 1.4rem;border-radius:20px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.pill{font-size:.8rem;font-weight:600;padding:.2rem .7rem;border-radius:999px}
+.pill.ok{background:var(--ok);color:var(--oktx)}.pill.at{background:var(--at);color:var(--attx)}.pill.bl{background:var(--bl);color:var(--tx2)}
+.assunto{padding-bottom:.9rem;border-bottom:1px solid var(--bd)}
+summary{font-weight:600;color:var(--tx);padding:.4rem 0}
+.estudar{padding:.2rem 0 .6rem}.estudar ul{margin:.4rem 0 0;padding-left:1.3rem}.estudar li{margin:.3rem 0}
+.acomp{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd);padding-top:.9rem}
+.bp{height:8px;background:var(--bl);border-radius:8px;overflow:hidden;margin:.5rem 0 .8rem}
+.bp i{display:block;height:100%;background:var(--bar);border-radius:8px;transition:width .3s}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tile{display:flex;flex-direction:column;gap:.15rem;padding:.9rem 1rem;min-height:84px;border:1px solid var(--bd);border-radius:14px;cursor:pointer;position:relative}
+.tile .ic{font-size:1.2rem}.tile small{color:var(--tx2)}
+.tile.on{background:var(--ok);color:var(--oktx);border-color:transparent}.tile.on small{color:var(--oktx)}
+.tile:has(input:focus-visible){outline:3px solid var(--bar);outline-offset:2px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.dif{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.dif button{border-radius:999px;padding:.35rem 1rem;min-height:40px}
+.dif button[aria-pressed=true]{border-color:transparent;font-weight:700}
+.dif .d1[aria-pressed=true],.chipD.d1{background:var(--ok);color:var(--oktx)}
+.dif .d2[aria-pressed=true],.chipD.d2{background:var(--at);color:var(--attx)}
+.dif .d3[aria-pressed=true],.chipD.d3{background:#E24B4A;color:#fff}
+/* ===== Aba Matérias ===== */
+.gradeM{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.cardM{display:flex;flex-direction:column;gap:.2rem;text-align:left;padding:1rem 1.1rem;border-radius:16px}
+.linhaM{display:grid;grid-template-columns:140px 1fr auto auto;gap:.8rem;align-items:center;width:100%;text-align:left;margin:.4rem 0;border-radius:12px}
+.linhaM.bl{opacity:.55}.linhaM small{color:var(--tx2)}
+.chipD{padding:.1rem .7rem;border-radius:999px;font-size:.8rem;background:var(--bl);color:var(--tx2);min-width:58px;text-align:center}
+@media(max-width:820px){.linhaM{grid-template-columns:1fr auto}.linhaM span:nth-of-type(1),.linhaM small{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<header id="topo">
+  <div class="linha">
+    <div><h1>Trilha de Estudos</h1><span id="pos">Sessão 1</span></div>
+    <div class="acoes">
+      <button id="bTema" aria-label="Alternar entre tema claro e escuro">🌙</button>
+      <button id="bExp">Exportar</button>
+      <button id="bImp" title="Escolha ou arraste o arquivo de backup aqui">Importar</button>
+      <input type="file" id="fImp" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <nav id="abas" aria-label="Seções do site"><button data-aba="sessoes" aria-current="page">Sessões</button><button data-aba="materias">Matérias</button></nav>
+  <div class="barra" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="30"><i id="barra"></i></div>
+</header>
+<div id="aviso" hidden></div>
+
+<div class="layout">
+  <aside id="lateral">
+    <button id="bMapa" class="so-cel" aria-expanded="false" aria-controls="mapaBox">Mapa das sessões ▾</button>
+    <div id="mapaBox">
+      <div id="mapa" role="group" aria-label="Mapa das 30 sessões"></div>
+      <ul class="legenda">
+        <li><i class="ok"></i>Concluída</li><li><i class="at"></i>Atual</li><li><i class="bl"></i>Bloqueada</li>
+      </ul>
+      <div class="atalhos">
+        <button id="aPrim">Sessão 1</button><button id="aAnt">Anterior</button>
+        <button id="aProx">Próxima</button><button id="aAtual">Ir para a atual</button>
+      </div>
+      <p id="espaco" class="sec"></p>
+    </div>
+  </aside>
+  <main id="principal"></main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="conf" hidden><div class="janela caixa" role="alertdialog" aria-modal="true" aria-labelledby="confMsg"><p id="confMsg"></p><div class="bt"><button id="confNao">Cancelar</button><button id="confSim">Continuar</button></div></div></div>
+
+<div id="modal" hidden>
+  <div class="janela" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+    <div class="mbarra">
+      <strong id="mTitulo"></strong>
+      <span>
+        <button id="mMenos" aria-label="Diminuir zoom">−</button>
+        <button id="mMais" aria-label="Aumentar zoom">+</button>
+        <button id="mFechar" aria-label="Fechar PDF">✕</button>
+      </span>
+    </div>
+    <div id="mPaginas"></div>
+  </div>
+</div>
+
+<script>
+/* dados.js — conteúdo editável da trilha.
+   Cada sessão tem: n (número), materias (5 itens) e revisoes (lista opcional).
+   Cada matéria: nome, assunto, soRevisao (true/false) e roteiro = [[título], ou [título, [sub-item, ...]]] (sem resumo).
+   Cada revisão: [matéria, conteúdo, origem]. Mantenha sempre 5 matérias por sessão. */
+window.DADOS = {
+ "titulo": "Trilha de Estudos",
+ "materias": [
+  "Cálculo II",
+  "FOT",
+  "Circuitos",
+  "Eletrônica I",
+  "Conv. de Energia"
+ ],
+ "sessoes": [
+  {
+   "n": 1,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Trigonometria",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ângulos, graus e radianos"
+      ],
+      [
+       "Triângulo retângulo: seno, cosseno e tangente"
+      ],
+      [
+       "Círculo trigonométrico"
+      ],
+      [
+       "Identidades e gráficos"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Vetores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Escalares e vetores"
+      ],
+      [
+       "Componentes"
+      ],
+      [
+       "Operações"
+      ],
+      [
+       "Representação"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Complexos: formas e conversão",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Forma retangular"
+      ],
+      [
+       "Plano complexo e módulo"
+      ],
+      [
+       "Forma polar"
+      ],
+      [
+       "Conversões"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Sinais, ganho e dB",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sinais elétricos"
+      ],
+      [
+       "Ganho"
+      ],
+      [
+       "Decibéis"
+      ],
+      [
+       "Escala logarítmica"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Campo magnético e Ampère",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Campo magnético"
+      ],
+      [
+       "Força e fluxo"
+      ],
+      [
+       "Lei de Ampère"
+      ],
+      [
+       "Aplicações simétricas"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 2,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Funções, exp e log",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Conceito de função e domínio"
+      ],
+      [
+       "Funções e gráficos"
+      ],
+      [
+       "Exponenciais"
+      ],
+      [
+       "Logaritmos"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Cinemática e Newton",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Descrição do movimento"
+      ],
+      [
+       "Movimento retilíneo"
+      ],
+      [
+       "Leis de Newton"
+      ],
+      [
+       "Diagramas de corpo livre"
+      ],
+      [
+       "Atrito e movimento circular"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Operações com complexos, Euler",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Soma e subtração"
+      ],
+      [
+       "Multiplicação e divisão"
+      ],
+      [
+       "Conjugado"
+      ],
+      [
+       "Fórmula de Euler"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Amp Op ideal",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Terminais e alimentação"
+      ],
+      [
+       "Modelo ideal"
+      ],
+      [
+       "Realimentação negativa"
+      ],
+      [
+       "Limites de operação"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Fluxo, Faraday e Lenz",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Fluxo magnético"
+      ],
+      [
+       "Lei de Faraday"
+      ],
+      [
+       "Lei de Lenz"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 3,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Retas, círculos e cônicas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Geometria analítica da reta"
+      ],
+      [
+       "Circunferência"
+      ],
+      [
+       "Parábola"
+      ],
+      [
+       "Elipse e hipérbole"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Equilíbrio estático: torque e centro de gravidade",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Condições de equilíbrio"
+      ],
+      [
+       "Torque"
+      ],
+      [
+       "Centro de gravidade"
+      ],
+      [
+       "Alavancas e estruturas"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Revisão CC: Ohm, Kirchhoff, divisores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Lei de Ohm"
+      ],
+      [
+       "Lei dos nós (LKC)"
+      ],
+      [
+       "Lei das malhas (LKT)"
+      ],
+      [
+       "Divisores"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Amp Op inversor",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Configuração"
+      ],
+      [
+       "Ganho"
+      ],
+      [
+       "Curto virtual"
+      ],
+      [
+       "Projeto e limites"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Materiais magnéticos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Tipos de materiais"
+      ],
+      [
+       "Permeabilidade"
+      ],
+      [
+       "Ferromagnetismo"
+      ],
+      [
+       "Aplicações e limites"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 4,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Vetores, produtos, planos e superfícies",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Vetores e componentes"
+      ],
+      [
+       "Produto escalar e vetorial"
+      ],
+      [
+       "Retas e planos no espaço"
+      ],
+      [
+       "Superfícies no espaço"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Elasticidade: tensão, deformação e módulos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Tensão mecânica"
+      ],
+      [
+       "Deformação"
+      ],
+      [
+       "Lei de Hooke e módulos"
+      ],
+      [
+       "Limites do material"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Malhas e superposição",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Método das malhas"
+      ],
+      [
+       "Sistemas de equações"
+      ],
+      [
+       "Princípio da superposição"
+      ],
+      [
+       "Fontes desligadas"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Não inversor e seguidor",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Amplificador não inversor"
+      ],
+      [
+       "Impedância"
+      ],
+      [
+       "Seguidor de tensão"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Curva de magnetização",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Relação B-H"
+      ],
+      [
+       "Região inicial e joelho"
+      ],
+      [
+       "Saturação"
+      ],
+      [
+       "Uso em projeto"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 5,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Limites e continuidade (1 var.)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ideia de limite"
+      ],
+      [
+       "Limites laterais e existência"
+      ],
+      [
+       "Técnicas de cálculo"
+      ],
+      [
+       "Continuidade"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Gravitação: lei e campo",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Lei da gravitação universal"
+      ],
+      [
+       "Campo gravitacional"
+      ],
+      [
+       "Superposição"
+      ],
+      [
+       "Leis de Kepler"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Transformação de fontes, Thévenin, Norton",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Transformação de fontes"
+      ],
+      [
+       "Equivalente de Thévenin"
+      ],
+      [
+       "Equivalente de Norton"
+      ],
+      [
+       "Determinação dos parâmetros"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Somador e diferença",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Somador inversor"
+      ],
+      [
+       "Amplificador diferencial"
+      ],
+      [
+       "CMRR"
+      ],
+      [
+       "Precisão"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "FMM e relutância",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Força magnetomotriz"
+      ],
+      [
+       "Relutância"
+      ],
+      [
+       "Lei de Hopkinson"
+      ],
+      [
+       "Circuito equivalente"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 6,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Derivadas: definição e regras",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Definição e interpretação"
+      ],
+      [
+       "Regras básicas"
+      ],
+      [
+       "Derivadas elementares"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Gravitação: energia e órbitas (recapitula trabalho e energia)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Energia potencial gravitacional"
+      ],
+      [
+       "Trabalho e energia"
+      ],
+      [
+       "Órbitas circulares"
+      ],
+      [
+       "Órbitas e energia total"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Fonte de teste e máx. transferência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Resistência equivalente com fontes dependentes"
+      ],
+      [
+       "Potência na carga"
+      ],
+      [
+       "Máxima transferência"
+      ],
+      [
+       "Limites do resultado"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Amp Op real",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ganho e offset finitos"
+      ],
+      [
+       "Correntes de polarização"
+      ],
+      [
+       "Banda e slew rate"
+      ],
+      [
+       "Saturação e faixa comum"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Série, paralelo e Kirchhoff magnético",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Relutâncias em série"
+      ],
+      [
+       "Relutâncias em paralelo"
+      ],
+      [
+       "Leis de Kirchhoff magnéticas"
+      ],
+      [
+       "Cálculo de redes"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  },
+  {
+   "n": 7,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Cadeia, trig/exp/log, implícita",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Regra da cadeia"
+      ],
+      [
+       "Derivadas trigonométricas, exponenciais e logarítmicas"
+      ],
+      [
+       "Derivação implícita"
+      ],
+      [
+       "Derivadas de ordem superior"
+      ],
+      [
+       "Regra de L'Hôpital"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Fluidos: densidade e pressão",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Densidade"
+      ],
+      [
+       "Pressão"
+      ],
+      [
+       "Pressão hidrostática"
+      ],
+      [
+       "Vasos e manômetros"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Indutor e capacitor",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Capacitor"
+      ],
+      [
+       "Indutor"
+      ],
+      [
+       "Energia armazenada"
+      ],
+      [
+       "Regime transitório"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Semicondutores e junção PN",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Materiais semicondutores"
+      ],
+      [
+       "Dopagem"
+      ],
+      [
+       "Junção PN"
+      ],
+      [
+       "Polarização"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Entreferro",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Definição"
+      ],
+      [
+       "Relutância elevada"
+      ],
+      [
+       "Efeito de franjamento"
+      ],
+      [
+       "Projeto"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Trigonometria, funções, exp e log",
+     "S1–S2"
+    ],
+    [
+     "Conv. de Energia",
+     "Campo magnético, Ampère, Faraday e Lenz",
+     "S1–S2"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Antiderivadas, integral definida, TFC",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Antiderivada"
+      ],
+      [
+       "Integral definida"
+      ],
+      [
+       "Teorema Fundamental do Cálculo"
+      ],
+      [
+       "Propriedades e interpretação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Pascal e empuxo",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Princípio de Pascal"
+      ],
+      [
+       "Prensa hidráulica"
+      ],
+      [
+       "Empuxo"
+      ],
+      [
+       "Flutuação"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Senoides",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sinal senoidal"
+      ],
+      [
+       "Período e frequência"
+      ],
+      [
+       "Defasagem"
+      ],
+      [
+       "Valores instantâneo e de pico"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Diodo ideal e polarização",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelo ideal"
+      ],
+      [
+       "Análise por estados"
+      ],
+      [
+       "Polarização direta e reversa"
+      ],
+      [
+       "Circuitos simples"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Fluxo dada FMM; núcleos laminados",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Cálculo do fluxo"
+      ],
+      [
+       "Núcleo laminado"
+      ],
+      [
+       "Perdas por correntes parasitas"
+      ],
+      [
+       "Escolha do material"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Vetores, cinemática e Newton",
+     "S1–S2"
+    ],
+    [
+     "Eletrônica I",
+     "Sinais, dB, Amp Op ideal e inversor",
+     "S1–S3"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Substituição e por partes",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Substituição u"
+      ],
+      [
+       "Integração por partes"
+      ],
+      [
+       "Reconhecimento da técnica"
+      ],
+      [
+       "Verificação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Vazão e continuidade",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Vazão"
+      ],
+      [
+       "Equação da continuidade"
+      ],
+      [
+       "Conservação de massa"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Valor médio e eficaz",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Valor médio"
+      ],
+      [
+       "Valor eficaz (RMS)"
+      ],
+      [
+       "Retificação e forma de onda"
+      ],
+      [
+       "Uso em medições"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Integrador e diferenciador",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Integrador com amp op"
+      ],
+      [
+       "Diferenciador"
+      ],
+      [
+       "Resposta a sinais"
+      ],
+      [
+       "Circuitos práticos"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Vários enrolamentos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "FMM de múltiplas bobinas"
+      ],
+      [
+       "Soma algébrica"
+      ],
+      [
+       "Fluxo comum"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Cônicas, vetores, planos e superfícies",
+     "S3–S4"
+    ],
+    [
+     "Circuitos",
+     "Números complexos",
+     "S1–S2"
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Várias variáveis, curvas de nível e noções de topologia",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Funções de várias variáveis"
+      ],
+      [
+       "Curvas de nível"
+      ],
+      [
+       "Domínio e regiões"
+      ],
+      [
+       "Noções topológicas"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Bernoulli",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Equação de Bernoulli"
+      ],
+      [
+       "Significado dos termos"
+      ],
+      [
+       "Hipóteses"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Fasores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Representação fasorial"
+      ],
+      [
+       "Conversão tempo-fasor"
+      ],
+      [
+       "Operações"
+      ],
+      [
+       "Limitações"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Equação e curva do diodo",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Equação de Shockley"
+      ],
+      [
+       "Curva I–V"
+      ],
+      [
+       "Resistência estática e dinâmica"
+      ],
+      [
+       "Temperatura"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Indutância própria e mútua",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Indutância própria"
+      ],
+      [
+       "Indutância mútua"
+      ],
+      [
+       "Coeficiente de acoplamento"
+      ],
+      [
+       "Tensões induzidas"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Equilíbrio estático e elasticidade",
+     "S3–S4"
+    ],
+    [
+     "Conv. de Energia",
+     "Materiais, curva B–H, FMM e relutância",
+     "S3–S6"
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Limites e continuidade em R²",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Limite em duas variáveis"
+      ],
+      [
+       "Testes por caminhos"
+      ],
+      [
+       "Técnicas de demonstração"
+      ],
+      [
+       "Continuidade em R²"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Movimento periódico: conceitos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Periodicidade"
+      ],
+      [
+       "Período e frequência"
+      ],
+      [
+       "Amplitude e fase"
+      ],
+      [
+       "Modelos senoidais"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Impedância e admitância",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Impedância"
+      ],
+      [
+       "Elementos passivos"
+      ],
+      [
+       "Admitância"
+      ],
+      [
+       "Associações"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Modelos e análise com diodo",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelos de aproximação"
+      ],
+      [
+       "Ponto de operação"
+      ],
+      [
+       "Retas de carga"
+      ],
+      [
+       "Verificação"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Energia no campo magnético",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Energia armazenada"
+      ],
+      [
+       "Densidade de energia"
+      ],
+      [
+       "Distribuição no espaço"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Limites, derivadas e cadeia (1 variável)",
+     "S5–S7"
+    ],
+    [
+     "Circuitos",
+     "CC: malhas, Thévenin, Norton e máx. transferência",
+     "S3–S6"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Derivadas parciais",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Definição"
+      ],
+      [
+       "Cálculo"
+      ],
+      [
+       "Interpretação geométrica"
+      ],
+      [
+       "Parciais de ordem superior"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "MHS: x, v, a",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Posição no MHS"
+      ],
+      [
+       "Velocidade"
+      ],
+      [
+       "Aceleração"
+      ],
+      [
+       "Relações máximas"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Análise de circuitos CA",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Leis em fasores"
+      ],
+      [
+       "Análise nodal e de malhas"
+      ],
+      [
+       "Equivalentes e teoremas"
+      ],
+      [
+       "Volta ao tempo"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Retificadores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Retificador de meia onda"
+      ],
+      [
+       "Retificador de onda completa"
+      ],
+      [
+       "Valores de saída"
+      ],
+      [
+       "Parâmetros"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Histerese",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ciclo B-H"
+      ],
+      [
+       "Retentividade e coercividade"
+      ],
+      [
+       "Perda por histerese"
+      ],
+      [
+       "Materiais magnéticos"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Gravitação",
+     "S5–S6"
+    ],
+    [
+     "Eletrônica I",
+     "Amp Op: não inversor, somador, real e integrador",
+     "S4–S6, S9"
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Regra da cadeia (várias var.)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Dependência em cadeia"
+      ],
+      [
+       "Diagramas de dependência"
+      ],
+      [
+       "Composições com mais variáveis"
+      ],
+      [
+       "Aplicação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "MHS: energia e massa-mola",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sistema massa-mola"
+      ],
+      [
+       "Energia potencial elástica"
+      ],
+      [
+       "Troca de energia"
+      ],
+      [
+       "Período"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Potência ativa, reativa, aparente",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Potência ativa P"
+      ],
+      [
+       "Potência reativa Q"
+      ],
+      [
+       "Potência aparente S"
+      ],
+      [
+       "Triângulo de potência"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Retificador com filtro",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Capacitor de filtro"
+      ],
+      [
+       "Ripple"
+      ],
+      [
+       "Constante de tempo"
+      ],
+      [
+       "Projeto"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Perdas no núcleo",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Perdas por histerese"
+      ],
+      [
+       "Perdas por correntes parasitas"
+      ],
+      [
+       "Dependência com frequência e fluxo"
+      ],
+      [
+       "Balanço de perdas"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Indutor, capacitor, senoides, médio e eficaz",
+     "S7–S9"
+    ],
+    [
+     "Conv. de Energia",
+     "Entreferro, núcleos laminados e vários enrolamentos",
+     "S7–S9"
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Gradiente e derivada direcional",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Gradiente"
+      ],
+      [
+       "Derivada direcional"
+      ],
+      [
+       "Curvas de nível e ortogonalidade"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Pêndulos, amortecimento, ressonância",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Pêndulo simples"
+      ],
+      [
+       "Amortecimento"
+      ],
+      [
+       "Oscilação forçada"
+      ],
+      [
+       "Ressonância"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Potência complexa e fator de potência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Potência complexa"
+      ],
+      [
+       "Fator de potência"
+      ],
+      [
+       "Carga indutiva e capacitiva"
+      ],
+      [
+       "Correção e interpretação"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Grampeadores e limitadores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Limitadores (clipper)"
+      ],
+      [
+       "Grampeadores (clamper)"
+      ],
+      [
+       "Polaridade e referência"
+      ],
+      [
+       "Análise por intervalos"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Excitação CA de bobinas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Fluxo variável"
+      ],
+      [
+       "Indução"
+      ],
+      [
+       "Corrente de magnetização"
+      ],
+      [
+       "Componentes da corrente"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Fluidos",
+     "S7–S10"
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Plano tangente, linearização, diferenciais",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Plano tangente"
+      ],
+      [
+       "Linearização"
+      ],
+      [
+       "Diferenciais"
+      ],
+      [
+       "Erro de aproximação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Ondas: tipos, λ, f, v",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Natureza e classificação"
+      ],
+      [
+       "Grandezas"
+      ],
+      [
+       "Velocidade de propagação"
+      ],
+      [
+       "Representação"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Correção do fator de potência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Por que corrigir"
+      ],
+      [
+       "Banco de capacitores"
+      ],
+      [
+       "Dimensionamento"
+      ],
+      [
+       "Cuidados"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Zener e diodos especiais",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Diodo Zener"
+      ],
+      [
+       "Regulador Zener"
+      ],
+      [
+       "LED e fotodiodo"
+      ],
+      [
+       "Outros dispositivos"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Corrente de excitação e circuito equivalente",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Corrente de excitação"
+      ],
+      [
+       "Ramo de magnetização"
+      ],
+      [
+       "Impedâncias do enrolamento"
+      ],
+      [
+       "Interpretação fasorial"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Integral definida, TFC, substituição e por partes",
+     "S8–S9"
+    ],
+    [
+     "Eletrônica I",
+     "Junção PN e diodo: modelos e análise",
+     "S7–S8, S10–S11"
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Extremos e pontos de sela",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Pontos críticos"
+      ],
+      [
+       "Classificação pela Hessiana"
+      ],
+      [
+       "Extremos absolutos"
+      ],
+      [
+       "Interpretação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Função de onda e cordas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Equação de onda harmônica"
+      ],
+      [
+       "Sentido de propagação"
+      ],
+      [
+       "Ondas em cordas"
+      ],
+      [
+       "Condições de contorno"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Trifásico: geração e sequência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sistema trifásico"
+      ],
+      [
+       "Geração"
+      ],
+      [
+       "Sequência de fases"
+      ],
+      [
+       "Fase e linha"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: estrutura",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Terminais e estrutura"
+      ],
+      [
+       "Isolamento do gate"
+      ],
+      [
+       "Canal N e canal P"
+      ],
+      [
+       "Parâmetros"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Princípio da conversão e balanço energético",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Conversão eletromecânica"
+      ],
+      [
+       "Balanço de energia"
+      ],
+      [
+       "Convenções de sinal"
+      ],
+      [
+       "Eficiência"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Fasores, impedância e análise CA",
+     "S10–S12"
+    ],
+    [
+     "Conv. de Energia",
+     "Indutância própria/mútua e energia no campo",
+     "S10–S11"
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Multiplicadores de Lagrange",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Problema com restrição"
+      ],
+      [
+       "Condição de Lagrange"
+      ],
+      [
+       "Procedimento"
+      ],
+      [
+       "Verificação de candidatos"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Energia e potência de ondas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Transporte de energia"
+      ],
+      [
+       "Potência"
+      ],
+      [
+       "Dependências"
+      ],
+      [
+       "Interpretação"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Estrela equilibrada",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ligação Y"
+      ],
+      [
+       "Relações equilibradas"
+      ],
+      [
+       "Neutro"
+      ],
+      [
+       "Potência"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: curvas I–V",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Curva de saída"
+      ],
+      [
+       "Curva de transferência"
+      ],
+      [
+       "Regiões de operação"
+      ],
+      [
+       "Ponto de operação"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Energia e coenergia",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Energia de campo"
+      ],
+      [
+       "Coenergia"
+      ],
+      [
+       "Sistema linear"
+      ],
+      [
+       "Sistema não linear"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Várias variáveis, limites em R² e parciais",
+     "S10–S12"
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Duplas em retângulos (iterada, Fubini)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Integral dupla"
+      ],
+      [
+       "Retângulos"
+      ],
+      [
+       "Teorema de Fubini"
+      ],
+      [
+       "Ordem de integração"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Superposição e interferência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Princípio da superposição"
+      ],
+      [
+       "Interferência construtiva"
+      ],
+      [
+       "Interferência destrutiva"
+      ],
+      [
+       "Diferença de caminho"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Triângulo equilibrado",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Ligação Δ"
+      ],
+      [
+       "Relações equilibradas"
+      ],
+      [
+       "Correntes"
+      ],
+      [
+       "Potência"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET em CC",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Análise em corrente contínua"
+      ],
+      [
+       "Ponto Q"
+      ],
+      [
+       "Rede de polarização"
+      ],
+      [
+       "Verificação"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Força por energia e coenergia",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Força a partir da energia"
+      ],
+      [
+       "Força a partir da coenergia"
+      ],
+      [
+       "Exemplo: eletroímã com entreferro"
+      ],
+      [
+       "Qual método escolher"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Movimento periódico e MHS",
+     "S11–S14"
+    ],
+    [
+     "Conv. de Energia",
+     "Histerese, perdas no núcleo e excitação CA",
+     "S12–S15"
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Duplas em regiões gerais (tipo I/II)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Região tipo I"
+      ],
+      [
+       "Região tipo II"
+      ],
+      [
+       "Esboço da região"
+      ],
+      [
+       "Troca da ordem"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Ondas estacionárias",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Formação"
+      ],
+      [
+       "Nós e ventres"
+      ],
+      [
+       "Modos normais"
+      ],
+      [
+       "Harmônicos"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Y–Δ e equivalente monofásico",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Transformação estrela-triângulo"
+      ],
+      [
+       "Equivalente monofásico"
+      ],
+      [
+       "Referências de tensão"
+      ],
+      [
+       "Verificação"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: polarização",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Objetivo da polarização"
+      ],
+      [
+       "Autopolarização e divisor"
+      ],
+      [
+       "Variação de parâmetros"
+      ],
+      [
+       "Projeto"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Força em sistemas lineares",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Indutância dependente da posição"
+      ],
+      [
+       "Expressão linear"
+      ],
+      [
+       "Interpretação"
+      ],
+      [
+       "Cuidados"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Cadeia, gradiente e plano tangente",
+     "S13–S15"
+    ],
+    [
+     "Circuitos",
+     "Potência CA, fator de potência e correção",
+     "S13–S15"
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Coordenadas polares",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Transformação"
+      ],
+      [
+       "Elemento de área"
+      ],
+      [
+       "Limites polares"
+      ],
+      [
+       "Quando usar"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Som: ondas sonoras",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Natureza do som"
+      ],
+      [
+       "Velocidade e frequência"
+      ],
+      [
+       "Intensidade e amplitude"
+      ],
+      [
+       "Fenômenos"
+      ],
+      [
+       "Tubos sonoros"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Potência trifásica",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Potência ativa total"
+      ],
+      [
+       "Potência reativa e aparente"
+      ],
+      [
+       "Carga desequilibrada"
+      ],
+      [
+       "Medição"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: chave e amplificador",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Uso como chave"
+      ],
+      [
+       "Uso como amplificador"
+      ],
+      [
+       "Ponto Q e excursão"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Excitação CA e CC",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Excitação em CC"
+      ],
+      [
+       "Excitação em CA"
+      ],
+      [
+       "Comparação"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Eletrônica I",
+     "Retificadores, filtro, grampeadores e Zener",
+     "S12–S15"
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Aplicações das duplas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Volume e área"
+      ],
+      [
+       "Massa e densidade"
+      ],
+      [
+       "Valor médio"
+      ],
+      [
+       "Centro de massa e momentos"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Intensidade e dB",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Intensidade sonora"
+      ],
+      [
+       "Nível em decibéis"
+      ],
+      [
+       "Comparações"
+      ],
+      [
+       "Percepção"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Estrela 4 fios e aterrada",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sistema de quatro fios"
+      ],
+      [
+       "Neutro em desequilíbrio"
+      ],
+      [
+       "Aterramento"
+      ],
+      [
+       "Análise"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: pequenos sinais",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelo incremental"
+      ],
+      [
+       "Transcondutância"
+      ],
+      [
+       "Modelo equivalente"
+      ],
+      [
+       "Ganho e impedâncias"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Torque: enrolamento único",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Torque eletromagnético"
+      ],
+      [
+       "Dependência angular"
+      ],
+      [
+       "Sistema linear"
+      ],
+      [
+       "Interpretação"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Extremos e multiplicadores de Lagrange",
+     "S16–S17"
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Triplas cartesianas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Integral tripla"
+      ],
+      [
+       "Limites de integração"
+      ],
+      [
+       "Fubini em três dimensões"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Doppler, batimentos, audição",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Efeito Doppler"
+      ],
+      [
+       "Batimentos"
+      ],
+      [
+       "Audição humana"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Centro-estrela isolado",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Neutro flutuante"
+      ],
+      [
+       "Tensão de fase da carga"
+      ],
+      [
+       "Análise nodal"
+      ],
+      [
+       "Comparação"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "MOSFET: amplificadores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Configurações"
+      ],
+      [
+       "Fonte comum"
+      ],
+      [
+       "Seguidor de source"
+      ],
+      [
+       "Resposta em frequência"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Torque: 2 ou mais enrolamentos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Acoplamento entre bobinas"
+      ],
+      [
+       "Coenergia total"
+      ],
+      [
+       "Interação de campos"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Eletrônica I",
+     "MOSFET: estrutura, curvas, CC e polarização",
+     "S16–S19"
+    ],
+    [
+     "Conv. de Energia",
+     "Balanço energético, energia/coenergia e força",
+     "S16–S19"
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Cilíndricas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Coordenadas cilíndricas"
+      ],
+      [
+       "Elemento de volume"
+      ],
+      [
+       "Descrição de sólidos"
+      ],
+      [
+       "Integração"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Temperatura, dilatação e calor (calorimetria)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Temperatura"
+      ],
+      [
+       "Dilatação térmica"
+      ],
+      [
+       "Calor e calor específico"
+      ],
+      [
+       "Calorimetria"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Triângulo desequilibrado",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Impedâncias diferentes"
+      ],
+      [
+       "Correntes de linha"
+      ],
+      [
+       "Potência"
+      ],
+      [
+       "Cuidados"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: estrutura",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Estrutura NPN e PNP"
+      ],
+      [
+       "Portadores e operação"
+      ],
+      [
+       "Relações de corrente"
+      ],
+      [
+       "Polarização das junções"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Rotor cilíndrico: motor e gerador",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Máquina de rotor cilíndrico"
+      ],
+      [
+       "Campo e torque"
+      ],
+      [
+       "Modo motor"
+      ],
+      [
+       "Modo gerador"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Ondas",
+     "S15–S19"
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Esféricas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Coordenadas esféricas"
+      ],
+      [
+       "Transformação cartesiana"
+      ],
+      [
+       "Elemento de volume"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Mudança de fase e transferência de calor",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Mudanças de fase"
+      ],
+      [
+       "Calor latente"
+      ],
+      [
+       "Condução"
+      ],
+      [
+       "Convecção e radiação"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Wattímetros: equilibrado",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Método de dois wattímetros"
+      ],
+      [
+       "Carga equilibrada"
+      ],
+      [
+       "Ângulo e fator de potência"
+      ],
+      [
+       "Interpretação"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: curvas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Curvas de saída"
+      ],
+      [
+       "Curva de entrada"
+      ],
+      [
+       "Regiões de operação"
+      ],
+      [
+       "Ponto Q"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Máquina linear e rotativa",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Máquina linear"
+      ],
+      [
+       "Máquina rotativa"
+      ],
+      [
+       "Relação entre grandezas"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Trifásico equilibrado: Y, Δ e potência",
+     "S16–S20"
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Jacobiano e aplicações das triplas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Mudança de variáveis"
+      ],
+      [
+       "Determinante Jacobiano"
+      ],
+      [
+       "Uso em integrais"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Gás ideal",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelo de gás ideal"
+      ],
+      [
+       "Variáveis de estado"
+      ],
+      [
+       "Transformações"
+      ],
+      [
+       "Limitações"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Wattímetros: desequilibrado",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Medição em três fios"
+      ],
+      [
+       "Sistema com neutro"
+      ],
+      [
+       "Soma de potências"
+      ],
+      [
+       "Erros comuns"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ em CC",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Análise DC"
+      ],
+      [
+       "Polarização por divisor"
+      ],
+      [
+       "Reta de carga"
+      ],
+      [
+       "Verificação"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Partes construtivas das máquinas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Estator e rotor"
+      ],
+      [
+       "Entreferro e núcleo"
+      ],
+      [
+       "Enrolamentos e isolamento"
+      ],
+      [
+       "Elementos mecânicos"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Cálculo II",
+     "Integrais duplas, polares e aplicações",
+     "S18–S21"
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Sequências e séries",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sequências"
+      ],
+      [
+       "Séries infinitas"
+      ],
+      [
+       "Condição necessária"
+      ],
+      [
+       "Séries conhecidas"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Teoria cinética",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelo microscópico"
+      ],
+      [
+       "Pressão"
+      ],
+      [
+       "Temperatura e energia"
+      ],
+      [
+       "Velocidades moleculares"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Indutâncias mútuas e transformador ideal",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Indutância própria"
+      ],
+      [
+       "Indutância mútua"
+      ],
+      [
+       "Transformador ideal"
+      ],
+      [
+       "Pontos de polaridade"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: polarização",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Estabilidade do ponto Q"
+      ],
+      [
+       "Configurações de polarização"
+      ],
+      [
+       "Dissipação"
+      ],
+      [
+       "Projeto"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Campo girante",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Origem do campo girante"
+      ],
+      [
+       "Sentido de rotação"
+      ],
+      [
+       "Velocidade síncrona"
+      ],
+      [
+       "Importância"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Som, dB, Doppler e batimentos",
+     "S20–S22"
+    ],
+    [
+     "Eletrônica I",
+     "MOSFET: chave, pequenos sinais e amplificadores",
+     "S20–S22"
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Testes de convergência",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Teste do termo geral"
+      ],
+      [
+       "Comparação e comparação-limite"
+      ],
+      [
+       "Razão e raiz"
+      ],
+      [
+       "Séries alternadas e convergência absoluta"
+      ],
+      [
+       "Teste da integral e série p"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Primeira lei",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Conservação de energia"
+      ],
+      [
+       "Trabalho termodinâmico"
+      ],
+      [
+       "Energia interna"
+      ],
+      [
+       "Calores específicos molares: Cv, Cp e γ"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Matrizes primitivas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Representação matricial"
+      ],
+      [
+       "Matriz de impedâncias/admitâncias"
+      ],
+      [
+       "Modelagem de componentes"
+      ],
+      [
+       "Uso computacional"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: chave e amplificador",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "TBJ como chave"
+      ],
+      [
+       "TBJ como amplificador"
+      ],
+      [
+       "Configurações básicas"
+      ],
+      [
+       "Limites"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Velocidade síncrona, frequência e polos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Relação fundamental"
+      ],
+      [
+       "Frequência e rotação"
+      ],
+      [
+       "Conversão de unidades"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Cargas desequilibradas: neutro, centro-estrela e triângulo",
+     "S21–S23"
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Séries de potências",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Forma e centro"
+      ],
+      [
+       "Raio de convergência"
+      ],
+      [
+       "Operações"
+      ],
+      [
+       "Representação de funções"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Processos termodinâmicos",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Isocórico e isobárico"
+      ],
+      [
+       "Isotérmico"
+      ],
+      [
+       "Adiabático"
+      ],
+      [
+       "Diagramas p-V"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Componentes simétricas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Decomposição"
+      ],
+      [
+       "Sequência positiva"
+      ],
+      [
+       "Sequência negativa e zero"
+      ],
+      [
+       "Transformação"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: pequenos sinais",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Modelo incremental"
+      ],
+      [
+       "Parâmetros"
+      ],
+      [
+       "Modelo híbrido-π"
+      ],
+      [
+       "Análise AC"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Máquinas de indução, síncrona e CC",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Máquina de indução"
+      ],
+      [
+       "Máquina síncrona"
+      ],
+      [
+       "Máquina de corrente contínua"
+      ],
+      [
+       "Comparação"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Wattímetros",
+     "S24–S25"
+    ],
+    [
+     "FOT",
+     "Calor, mudança de fase, gás ideal e teoria cinética",
+     "S23–S26"
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Séries de Taylor",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Polinômio de Taylor"
+      ],
+      [
+       "Série de Maclaurin"
+      ],
+      [
+       "Séries fundamentais"
+      ],
+      [
+       "Erro e aproximação"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Segunda lei: máquinas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Sentido natural dos processos"
+      ],
+      [
+       "Máquina térmica"
+      ],
+      [
+       "Rendimento e ciclo de Carnot"
+      ],
+      [
+       "Refrigeradores e bombas de calor"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Redes de sequência e cargas desequilibradas",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Circuitos de sequência"
+      ],
+      [
+       "Impedâncias de sequência"
+      ],
+      [
+       "Desequilíbrio e faltas"
+      ],
+      [
+       "Reconstrução"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "TBJ: amplificadores",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Emissor comum"
+      ],
+      [
+       "Coletor comum"
+      ],
+      [
+       "Base comum"
+      ],
+      [
+       "Resposta em frequência"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Só revisão",
+     "soRevisao": true,
+     "roteiro": [
+      [
+       "Retomada ativa"
+      ],
+      [
+       "Reconstrução dos conceitos"
+      ],
+      [
+       "Prática e diagnóstico"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "Circuitos",
+     "Indutâncias mútuas, transformador ideal e matrizes",
+     "S26–S27"
+    ],
+    [
+     "Eletrônica I",
+     "TBJ: estrutura, curvas, CC e polarização",
+     "S23–S26"
+    ],
+    [
+     "Conv. de Energia",
+     "Excitação, torque e rotor cilíndrico",
+     "S20–S24"
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Só revisão",
+     "soRevisao": true,
+     "roteiro": [
+      [
+       "Retomada ativa"
+      ],
+      [
+       "Reconstrução dos conceitos"
+      ],
+      [
+       "Prática e diagnóstico"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Entropia",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Conceito de entropia"
+      ],
+      [
+       "Variação de entropia"
+      ],
+      [
+       "Sistema isolado"
+      ],
+      [
+       "Aplicações"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Transformação de coordenadas (opcional)",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Mudança de referência"
+      ],
+      [
+       "Transformações abc–dq0"
+      ],
+      [
+       "Interpretação física"
+      ],
+      [
+       "Caráter opcional"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Integração diodo, MOSFET e TBJ",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Comparação de dispositivos"
+      ],
+      [
+       "Escolha do modelo"
+      ],
+      [
+       "Circuitos combinados"
+      ],
+      [
+       "Verificação global"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Só revisão",
+     "soRevisao": true,
+     "roteiro": [
+      [
+       "Retomada ativa"
+      ],
+      [
+       "Reconstrução dos conceitos"
+      ],
+      [
+       "Prática e diagnóstico"
+      ]
+     ]
+    }
+   ],
+   "revisoes": [
+    [
+     "FOT",
+     "Primeira lei e processos termodinâmicos",
+     "S27–S28"
+    ],
+    [
+     "Cálculo II",
+     "Triplas, cilíndricas, esféricas e Jacobiano",
+     "S22–S25"
+    ],
+    [
+     "Cálculo II",
+     "Séries: sequências, convergência, potências e Taylor",
+     "S26–S29"
+    ],
+    [
+     "Conv. de Energia",
+     "Energia, coenergia e força (2ª passada)",
+     "S17–S19"
+    ],
+    [
+     "Conv. de Energia",
+     "Partes construtivas, campo girante e máquinas",
+     "S25–S28"
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "especial": true,
+   "intro": "Conteúdo extra, liberado depois da sessão 30. Aprofunda pontos que ficaram fora da trilha principal e não tem revisões.",
+   "materias": [
+    {
+     "nome": "Cálculo II",
+     "assunto": "Curvas paramétricas, funções vetoriais e integrais de linha",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Curvas paramétricas"
+      ],
+      [
+       "Comprimento de arco e curvas polares"
+      ],
+      [
+       "Funções vetoriais"
+      ],
+      [
+       "Integral de linha e campos conservativos"
+      ]
+     ]
+    },
+    {
+     "nome": "FOT",
+     "assunto": "Dinâmica da rotação e momento angular",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Momento de inércia e energia de rotação"
+      ],
+      [
+       "Segunda lei da rotação"
+      ],
+      [
+       "Momento angular e conservação"
+      ],
+      [
+       "Rolamento sem deslizamento"
+      ]
+     ]
+    },
+    {
+     "nome": "Circuitos",
+     "assunto": "Resposta transitória de circuitos RC e RL",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Constante de tempo e condições iniciais"
+      ],
+      [
+       "Resposta natural"
+      ],
+      [
+       "Resposta ao degrau"
+      ],
+      [
+       "Circuito RLC e amortecimento"
+      ]
+     ]
+    },
+    {
+     "nome": "Eletrônica I",
+     "assunto": "Filtros, Bode e comparadores com Amp Op",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Função de transferência e diagrama de Bode"
+      ],
+      [
+       "Filtros RC de primeira ordem"
+      ],
+      [
+       "Filtros ativos com Amp Op"
+      ],
+      [
+       "Comparadores e Schmitt trigger"
+      ]
+     ]
+    },
+    {
+     "nome": "Conv. de Energia",
+     "assunto": "Transformador real: modelo, ensaios e regulação",
+     "soRevisao": false,
+     "roteiro": [
+      [
+       "Do transformador ideal ao real"
+      ],
+      [
+       "Circuito equivalente referido a um lado"
+      ],
+      [
+       "Ensaios a vazio e de curto-circuito"
+      ],
+      [
+       "Rendimento e regulação de tensão"
+      ]
+     ]
+    }
+   ],
+   "revisoes": []
+  }
+ ]
+};
+
+</script>
+<script>
+/* app.js — lógica da Trilha de Estudos (tudo roda no navegador). */
+(() => {
+'use strict';
+const D = window.DADOS, NT = D.sessoes.length, N = D.sessoes.filter(x => !x.especial).length; // N = 30 sessões; a sessão especial vem depois
+const LS = 'estudos:v1', MAX_ARQ = 3 * 1048576, MAX_TOTAL = 450 * 1048576;
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const $ = s => document.querySelector(s);
+// Cria elementos de forma curta: h('div', {class:'x', onclick:fn}, filhos...)
+const h = (t, a = {}, ...f) => {
+  const e = document.createElement(t);
+  for (const k in a) {
+    if (a[k] === false || a[k] == null) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), a[k]);
+    else e.setAttribute(k, a[k] === true ? '' : a[k]);
+  }
+  f.flat().forEach(c => e.append(c));
+  return e;
+};
+const fmt = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+
+/* ---------- Estado salvo no localStorage ---------- */
+let est = { marcas: {}, dif: {}, tema: null, inicio: Date.now(), backup: 0 };
+try { const s = JSON.parse(localStorage.getItem(LS)); if (s && typeof s.marcas === 'object') est = Object.assign(est, s); } catch (e) {}
+function salvar() {
+  try { localStorage.setItem(LS, JSON.stringify(est)); }
+  catch (e) { toast('Não foi possível salvar o progresso (armazenamento cheio ou bloqueado). Exporte um backup.', 8000); }
+}
+let tt;
+function toast(m, ms = 5000) {
+  const t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+/* ---------- Regra dos degraus ---------- */
+// Chave de cada caixinha: sessão.matéria.t (teoria) ou e (exercícios)
+const feitas = n => { let c = 0; for (let i = 0; i < 5; i++) for (const t of 'te') if (est.marcas[`${n}.${i}.${t}`]) c++; return c; };
+const completa = n => feitas(n) === 10;
+// A liberação segue sempre a primeira sessão incompleta.
+const atual = () => { for (let n = 1; n <= N; n++) if (!completa(n)) return n; return N; };
+let ver = 1, aba = 'sessoes', sel = null; // aba: 'sessoes' ou 'materias'
+
+const todas = () => atual() === N && completa(N);
+const liberada = n => n <= N ? n <= atual() : todas(); // a especial só abre com as 30 concluídas
+const rot = n => n > N ? 'Sessão especial' : `Sessão ${n}`;
+function ir(n) {
+  if (n < 1 || n > NT) return;
+  if (!liberada(n)) { toast(`${n > N ? 'A sessão especial' : 'A sessão ' + n} está bloqueada. Conclua antes a sessão ${atual()}.`); return; }
+  aba = 'sessoes'; ver = n; render(); window.scrollTo({ top: 0 });
+}
+
+/* ---------- PDFs no IndexedDB ---------- */
+let db = null; const pdfs = {}; // chave "sessão.matéria" -> {nome, tamanho}
+const abrirDB = () => new Promise((ok, err) => {
+  if (!window.indexedDB) return err(new Error('sem IndexedDB'));
+  const r = indexedDB.open('estudos', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('pdfs');
+  r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error);
+});
+const tx = (modo, fn) => new Promise((ok, err) => {
+  const t = db.transaction('pdfs', modo), rq = fn(t.objectStore('pdfs'));
+  t.oncomplete = () => ok(rq && rq.result); t.onerror = t.onabort = () => err(t.error);
+});
+const indice = () => new Promise((ok, err) => {
+  const m = {}, rq = db.transaction('pdfs').objectStore('pdfs').openCursor();
+  rq.onsuccess = () => { const c = rq.result; if (c) { m[c.key] = { nome: c.value.nome, tamanho: c.value.tamanho }; c.continue(); } else ok(m); };
+  rq.onerror = () => err(rq.error);
+});
+const total = () => Object.values(pdfs).reduce((s, p) => s + p.tamanho, 0);
+
+async function anexar(chave, f) {
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name)) return toast('Só são aceitos arquivos .pdf.');
+  if (f.size > MAX_ARQ) return toast(`Esse PDF tem ${(f.size / 1048576).toFixed(1).replace('.', ',')} MB. O limite é 3 MB por arquivo. Comprima o PDF e tente de novo.`, 7000);
+  if (total() - (pdfs[chave] ? pdfs[chave].tamanho : 0) + f.size > MAX_TOTAL) return toast('O espaço total de 450 MB acabou. Exclua algum PDF antes de adicionar outro.', 7000);
+  if (!db) return toast('O armazenamento de PDFs não está disponível neste navegador.');
+  try {
+    await tx('readwrite', s => s.put({ nome: f.name, tamanho: f.size, blob: f }, chave));
+    pdfs[chave] = { nome: f.name, tamanho: f.size }; render();
+  } catch (e) { toast('Não foi possível guardar o PDF: o armazenamento do navegador está cheio ou bloqueado.', 7000); }
+}
+// Confirmação feita dentro da própria página (funciona em qualquer ambiente)
+const confirmar = msg => new Promise(ok => {
+  const d = $('#conf'); $('#confMsg').textContent = msg; d.hidden = false; $('#confSim').focus();
+  const fim = v => { d.hidden = true; ok(v); };
+  $('#confSim').onclick = () => fim(true); $('#confNao').onclick = () => fim(false);
+});
+async function excluir(chave) {
+  if (!await confirmar(`Excluir "${pdfs[chave].nome}"?`)) return;
+  try { await tx('readwrite', s => s.delete(chave)); delete pdfs[chave]; render(); }
+  catch (e) { toast('Não foi possível excluir o PDF.'); }
+}
+async function novaAba(chave) {
+  const w = window.open('', '_blank'); // abre antes do await para não ser bloqueado
+  try {
+    const r = await tx('readonly', s => s.get(chave));
+    const url = URL.createObjectURL(new Blob([r.blob], { type: 'application/pdf' }));
+    if (w) w.location = url; else toast('O navegador bloqueou a nova aba. Libere pop-ups para este site.');
+  } catch (e) { if (w) w.close(); toast('Não foi possível abrir o PDF.'); }
+}
+
+/* ---------- Visualizador com PDF.js (carregado só quando necessário) ---------- */
+let docPdf = null, escala = null, token = 0;
+const carregarPdfJs = () => window.pdfjsLib ? Promise.resolve() : new Promise((ok, err) => {
+  const s = h('script', { src: PDFJS + 'pdf.min.js' });
+  s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; ok(); };
+  s.onerror = () => err(new Error('PDF.js'));
+  document.head.append(s);
+});
+async function verAqui(chave) {
+  try {
+    const r = await tx('readonly', s => s.get(chave));
+    await carregarPdfJs();
+    docPdf = await pdfjsLib.getDocument({ data: await r.blob.arrayBuffer() }).promise;
+    $('#mTitulo').textContent = r.nome; $('#modal').hidden = false;
+    document.body.style.overflow = 'hidden'; $('#mFechar').focus();
+    escala = null; desenhar();
+  } catch (e) { toast('Não foi possível abrir o PDF aqui. Tente "Nova aba".'); }
+}
+async function desenhar() {
+  const box = $('#mPaginas'), id = ++token; box.replaceChildren();
+  if (!escala) { // ajusta a largura da primeira página à janela
+    const v = (await (await docPdf.getPage(1)).getViewport({ scale: 1 }));
+    escala = Math.min(1.6, (box.clientWidth - 24) / v.width);
+  }
+  for (let p = 1; p <= docPdf.numPages; p++) {
+    const pg = await docPdf.getPage(p); if (id !== token) return;
+    const vp = pg.getViewport({ scale: escala }), c = h('canvas');
+    c.width = vp.width; c.height = vp.height; box.append(c);
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+  }
+}
+function fechar() { token++; $('#modal').hidden = true; document.body.style.overflow = ''; if (docPdf) docPdf.destroy(); docPdf = null; }
+$('#mFechar').onclick = fechar;
+$('#mMais').onclick = () => { if (docPdf) { escala = Math.min(4, escala * 1.25); desenhar(); } };
+$('#mMenos').onclick = () => { if (docPdf) { escala = Math.max(.4, escala / 1.25); desenhar(); } };
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fechar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) fechar(); });
+
+/* ---------- Exportar e importar ---------- */
+const paraB64 = b => new Promise((ok, err) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = err; r.readAsDataURL(b); });
+async function exportar() {
+  try {
+    const lista = [];
+    for (const k in pdfs) { const r = await tx('readonly', s => s.get(k)); lista.push({ chave: k, nome: r.nome, b64: await paraB64(r.blob) }); }
+    const obj = { tipo: 'estudos-backup', versao: 1, criado: new Date().toISOString(), tema: est.tema, marcas: est.marcas, dif: est.dif, pdfs: lista };
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })), download: `estudos-backup-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove();
+    est.backup = Date.now(); salvar(); render(); toast('Backup exportado.');
+  } catch (e) { toast('Não foi possível gerar o backup.'); }
+}
+async function importar(f) {
+  if (!f) return;
+  let o, lista = [], marcas = {}, dif = {};
+  try { // 1) valida tudo antes de mexer em qualquer coisa
+    o = JSON.parse(await f.text());
+    if (!o || o.tipo !== 'estudos-backup' || typeof o.marcas !== 'object' || !Array.isArray(o.pdfs)) throw 0;
+    for (const k in o.marcas) if (/^\d+\.\d\.[te]$/.test(k) && +k.split('.')[0] <= NT && +k.split('.')[0] >= 1) marcas[k] = 1;
+    for (const k in (o.dif || {})) if (/^\d+\.\d$/.test(k) && [1, 2, 3].includes(o.dif[k]) && +k.split('.')[0] <= NT) dif[k] = o.dif[k];
+    for (const p of o.pdfs) {
+      const [s, m] = String(p.chave).split('.').map(Number);
+      if (!/^\d+\.\d$/.test(p.chave) || s < 1 || s > NT || m > 4 || typeof p.b64 !== 'string') throw 0;
+      lista.push({ chave: p.chave, nome: String(p.nome || 'arquivo.pdf'), blob: await (await fetch('data:application/pdf;base64,' + p.b64)).blob() });
+    }
+  } catch (e) { return toast('Esse arquivo de backup é inválido. Nada foi alterado.', 7000); }
+  if (!await confirmar('Isso vai substituir seu progresso e seus PDFs atuais. Continuar?')) return;
+  if (lista.length && !db) return toast('O armazenamento de PDFs não está disponível; nada foi alterado.', 7000);
+  try { // 2) restaura
+    if (db) {
+      await tx('readwrite', s => s.clear());
+      for (const p of lista) await tx('readwrite', s => s.put({ nome: p.nome, tamanho: p.blob.size, blob: p.blob }, p.chave));
+      for (const k in pdfs) delete pdfs[k]; Object.assign(pdfs, await indice());
+    }
+    est.marcas = marcas; est.dif = dif; if (o.tema === 'claro' || o.tema === 'escuro') est.tema = o.tema;
+    salvar(); aplicarTema(); ver = atual(); render(); toast('Backup restaurado.');
+  } catch (e) { toast('Houve um erro ao restaurar o backup.', 7000); }
+}
+
+/* ---------- Tema ---------- */
+const temaAtual = () => est.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+function aplicarTema() { document.documentElement.dataset.tema = temaAtual(); $('#bTema').textContent = temaAtual() === 'escuro' ? '☀️' : '🌙'; }
+
+/* ---------- Desenho da tela ---------- */
+function marcar(n, i, t, v) {
+  const antes = completa(n), k = `${n}.${i}.${t}`;
+  if (v) est.marcas[k] = 1; else delete est.marcas[k];
+  salvar(); render();
+  const el = document.querySelector(`[data-k="${k}"]`); if (el) el.focus(); // mantém o foco no teclado
+  if (!antes && completa(n)) {
+    toast(n < N ? `Sessão concluída. A sessão ${n + 1} está liberada.` : n === N ? 'Sessão concluída. A sessão especial está liberada.' : 'Sessão especial concluída. Você terminou tudo!', 6000);
+    const t2 = $('#principal h2'); if (t2) t2.classList.add('festa');
+  }
+}
+const NOMES = ['', 'Fácil', 'Médio', 'Difícil'];
+// Bloco clicável de Teoria / Exercícios (a caixinha real fica escondida, mas acessível por teclado)
+const tile = (n, i, t, ic, nome) => {
+  const k = `${n}.${i}.${t}`, on = !!est.marcas[k];
+  return h('label', { class: 'tile' + (on ? ' on' : '') },
+    h('input', { type: 'checkbox', class: 'sr', 'data-k': k, checked: on, onchange: ev => marcar(n, i, t, ev.target.checked) }),
+    h('span', { class: 'ic' }, ic), h('b', {}, nome), h('small', {}, on ? 'Concluída' : 'Pendente'));
+};
+// Registro de dificuldade: clicar de novo na opção marcada limpa o registro
+function dificuldade(n, i, v) {
+  const k = `${n}.${i}`; if (est.dif[k] === v) delete est.dif[k]; else est.dif[k] = v;
+  salvar(); render(); const el = document.querySelector(`[data-k="d.${k}.${v}"]`); if (el) el.focus();
+}
+function cartao(m, i) {
+  const n = ver, e = (est.marcas[`${n}.${i}.t`] ? 1 : 0) + (est.marcas[`${n}.${i}.e`] ? 1 : 0), dk = est.dif[`${n}.${i}`];
+  const [rotulo, cls] = [['Pendente', 'bl'], ['Em andamento', 'at'], ['Concluída', 'ok']][e];
+  const item = r => h('li', {}, r[0], Array.isArray(r[1]) ? h('ul', {}, r[1].map(x => h('li', {}, x))) : '');
+  return h('section', { class: 'card' },
+    h('div', { class: 'cab' }, h('h3', {}, m.nome), h('span', { class: 'pill ' + cls }, rotulo)),
+    h('p', { class: 'assunto' }, m.assunto),
+    m.roteiro && m.roteiro.length ? h('details', { open: true }, h('summary', {}, 'Roteiro de aprendizagem'),
+      h('div', { class: 'estudar' }, h('strong', {}, m.soRevisao ? 'Como revisar' : 'O que estudar'), h('ul', {}, m.roteiro.map(item)))) : '',
+    h('div', { class: 'acomp' }, h('strong', {}, 'Acompanhamento'), h('span', { class: 'sec' }, `${e} de 2 etapas`)),
+    h('div', { class: 'bp' }, h('i', { style: `width:${e * 50}%` })),
+    h('div', { class: 'tiles' }, tile(n, i, 't', '📖', 'Teoria'), tile(n, i, 'e', '✏️', 'Exercícios')),
+    h('div', { class: 'dif' }, h('span', { class: 'sec' }, 'Como foi?'),
+      [1, 2, 3].map(v => h('button', { class: 'd' + v, 'aria-pressed': String(dk === v), 'data-k': `d.${n}.${i}.${v}`, onclick: () => dificuldade(n, i, v) }, NOMES[v]))),
+    caixaPdf(n, i));
+}
+
+/* ---------- Aba "Matérias": progresso e dificuldade por matéria ---------- */
+function statMat(i) {
+  let e = 0, soma = 0; const d = [0, 0, 0, 0];
+  for (let n = 1; n <= NT; n++) {
+    for (const t of 'te') if (est.marcas[`${n}.${i}.${t}`]) e++;
+    const v = est.dif[`${n}.${i}`]; if (v) { d[v]++; soma += v; }
+  }
+  const reg = d[1] + d[2] + d[3];
+  return { e, tot: NT * 2, d, reg, media: reg ? soma / reg : 0 };
+}
+const nivel = m => m < 1.67 ? 'Fácil' : m < 2.34 ? 'Médio' : 'Difícil';
+function telaMaterias() {
+  const main = $('#principal'), st = D.materias.map((_, i) => statMat(i));
+  if (sel === null) {
+    const rank = st.map((x, i) => [x.media, i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+    return main.replaceChildren(h('div', { class: 'resumo' }, h('h2', {}, 'Matérias')),
+      h('p', { class: 'sec' }, rank.length ? `Maior dificuldade até agora: ${D.materias[rank[0][1]]}.` : 'Registre Fácil, Médio ou Difícil nas matérias para ver onde você precisa de mais atenção.'),
+      h('div', { class: 'gradeM' }, D.materias.map((nome, i) => h('button', { class: 'cardM', onclick: () => { sel = i; render(); window.scrollTo({ top: 0 }); } },
+        h('h3', {}, nome), h('div', { class: 'bp' }, h('i', { style: `width:${st[i].e / st[i].tot * 100}%` })),
+        h('span', { class: 'sec' }, `${st[i].e} de ${st[i].tot} etapas`),
+        h('span', { class: 'sec' }, st[i].reg ? `Dificuldade média: ${nivel(st[i].media)}` : 'Sem registro de dificuldade')))));
+  }
+  const x = st[sel], nome = D.materias[sel], duros = D.sessoes.filter(s => est.dif[`${s.n}.${sel}`] === 3);
+  main.replaceChildren(h('button', { onclick: () => { sel = null; render(); } }, '← Todas as matérias'),
+    h('div', { class: 'resumo' }, h('h2', {}, nome), h('span', { class: 'sec' }, `${x.e} de ${x.tot} etapas`)),
+    h('div', { class: 'bp' }, h('i', { style: `width:${x.e / x.tot * 100}%` })),
+    h('p', {}, x.reg ? `Registros: ${x.d[1]} fácil · ${x.d[2]} médio · ${x.d[3]} difícil. Dificuldade média: ${nivel(x.media)}.` : 'Ainda sem registro de dificuldade nesta matéria.'),
+    h('h3', {}, 'Assuntos mais difíceis'),
+    duros.length ? h('ul', {}, duros.map(s => h('li', {}, `${rot(s.n)}: ${s.materias[sel].assunto}`))) : h('p', { class: 'sec' }, 'Nenhum assunto marcado como difícil.'),
+    h('h3', {}, 'Todas as sessões'),
+    ...D.sessoes.map(s => { const n = s.n, v = est.dif[`${n}.${sel}`];
+      return h('button', { class: 'linhaM' + (liberada(n) ? '' : ' bl'), onclick: () => ir(n) }, h('b', {}, rot(n)), h('span', {}, s.materias[sel].assunto),
+        h('small', {}, `${est.marcas[`${n}.${sel}.t`] ? '✓' : '·'} Teoria  ${est.marcas[`${n}.${sel}.e`] ? '✓' : '·'} Exercícios`),
+        h('span', { class: 'chipD d' + (v || 0) }, v ? NOMES[v] : '—')); }));
+}
+
+function caixaPdf(n, i) {
+  const k = `${n}.${i}`, p = pdfs[k];
+  const inp = h('input', { type: 'file', accept: '.pdf,application/pdf', hidden: true, onchange: e => { anexar(k, e.target.files[0]); e.target.value = ''; } });
+  const zona = h('div', { class: 'pdf',
+    ondragover: e => { e.preventDefault(); zona.classList.add('sobre'); },
+    ondragleave: () => zona.classList.remove('sobre'),
+    ondrop: e => { e.preventDefault(); zona.classList.remove('sobre'); anexar(k, e.dataTransfer.files[0]); } });
+  if (!p) zona.append(h('span', { class: 'sec' }, 'Nenhum PDF nesta matéria'), h('button', { onclick: () => inp.click() }, 'Adicionar PDF'), inp);
+  else zona.append(h('span', { class: 'nome' }, `📄 ${p.nome} · ${fmt(p.tamanho)}`),
+    h('span', { class: 'bt' }, h('button', { onclick: () => verAqui(k) }, 'Ver aqui'), h('button', { onclick: () => novaAba(k) }, 'Nova aba'),
+      h('button', { onclick: () => inp.click() }, 'Trocar'), h('button', { onclick: () => excluir(k) }, 'Excluir')), inp);
+  return zona;
+}
+
+function render() {
+  const a = atual(); let ok = 0; for (let n = 1; n <= N; n++) if (completa(n)) ok++;
+  $('#pos').textContent = `${rot(ver)} · ${ok} de ${N} sessões concluídas`;
+  $('#barra').style.width = (ok / N * 100) + '%';
+  $('.barra').setAttribute('aria-valuenow', ok);
+  // Mapa: concluída (verde), atual (âmbar), bloqueada (cinza com cadeado)
+  const mapa = $('#mapa'); mapa.replaceChildren();
+  for (let n = 1; n <= N; n++) {
+    const st = n < a || (n === a && completa(n)) ? 'ok' : n === a ? 'at' : 'bl';
+    const nome = { ok: 'concluída', at: 'atual', bl: 'bloqueada' }[st];
+    mapa.append(h('button', { class: st + (n === ver ? ' ver' : ''), 'aria-label': `Sessão ${n}, ${nome}`, 'aria-current': n === ver ? 'true' : false, onclick: () => ir(n) },
+      (st === 'ok' ? '✓ ' : st === 'bl' ? '🔒 ' : '') + n));
+  }
+  const e = liberada(NT), eok = completa(NT); // botão da sessão especial, abaixo da grade
+  mapa.append(h('button', { class: 'esp ' + (eok ? 'ok' : e ? 'at' : 'bl') + (ver === NT ? ' ver' : ''), 'aria-label': `Sessão especial, ${eok ? 'concluída' : e ? 'liberada' : 'bloqueada'}`, 'aria-current': ver === NT ? 'true' : false, onclick: () => ir(NT) }, (eok ? '✓ ' : e ? '' : '🔒 ') + '★ Sessão especial'));
+  $('#espaco').textContent = `Usando ${fmt(total())} de 450 MB`;
+  // Lembrete semanal de backup
+  const av = $('#aviso'), dias = (Date.now() - (est.backup || est.inicio)) / 864e5;
+  av.hidden = dias < 7;
+  if (!av.hidden) av.replaceChildren('Faz mais de uma semana sem backup.', h('button', { onclick: exportar }, 'Exportar agora'));
+
+  document.querySelectorAll('#abas button').forEach(b => b.setAttribute('aria-current', b.dataset.aba === aba ? 'page' : 'false'));
+  if (aba === 'materias') return telaMaterias();
+  const s = D.sessoes[ver - 1], f = feitas(ver), main = $('#principal');
+  main.replaceChildren(
+    h('div', { class: 'resumo' }, h('h2', {}, rot(ver)), h('span', { class: 'sec' }, `${f} de 10 etapas`)),
+    s.intro ? h('p', { class: 'sec' }, s.intro) : '',
+    s.revisoes && s.revisoes.length ? h('div', { class: 'rev' }, h('strong', {}, 'Revisar nesta sessão'),
+      h('ul', {}, s.revisoes.map(r => h('li', {}, `${r[0]}: ${r[1]} (${r[2]})`)))) : '',
+    ...s.materias.map((m, i) => cartao(m, i)));
+}
+
+/* ---------- Ligações dos botões ---------- */
+$('#bTema').onclick = () => { est.tema = temaAtual() === 'escuro' ? 'claro' : 'escuro'; salvar(); aplicarTema(); };
+$('#bExp').onclick = exportar;
+$('#bImp').onclick = () => $('#fImp').click();
+$('#fImp').onchange = e => { importar(e.target.files[0]); e.target.value = ''; };
+$('#bImp').addEventListener('dragover', e => e.preventDefault());
+$('#bImp').addEventListener('drop', e => { e.preventDefault(); importar(e.dataTransfer.files[0]); });
+$('#aPrim').onclick = () => ir(1);
+$('#aAnt').onclick = () => ir(ver - 1);
+$('#aProx').onclick = () => ir(ver + 1);
+$('#aAtual').onclick = () => ir(atual());
+$('#bMapa').onclick = e => { const o = $('#lateral').classList.toggle('aberto'); e.currentTarget.setAttribute('aria-expanded', o); };
+
+document.querySelectorAll('#abas button').forEach(b => b.onclick = () => { aba = b.dataset.aba; sel = null; render(); });
+
+/* ---------- Início: o site abre mesmo se o armazenamento vier vazio ---------- */
+aplicarTema(); ver = atual(); render();
+abrirDB().then(async d => { db = d; Object.assign(pdfs, await indice()); render(); })
+  .catch(() => toast('O armazenamento de PDFs não está disponível neste navegador. O progresso continua funcionando.', 7000));
+})();
+
+</script>
+</body>
+</html>
